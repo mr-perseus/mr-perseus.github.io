@@ -1,0 +1,27 @@
+name: live
+# After each GitHub Pages (legacy) build of main, check what the live site serves.
+# page_build only fires from this file on main; start it by hand to re-check.
+on:
+  page_build:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the Pages build of this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            read -r status commit < <(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '"\(.status) \(.commit)"')
+            echo "Pages build: $status ($commit)"
+            if [[ $commit == "$GITHUB_SHA" && $status == built ]]; then exit 0; fi
+            if [[ $commit == "$GITHUB_SHA" && $status == errored ]]; then echo "FAIL: Pages build errored"; exit 1; fi
+            sleep 20
+          done
+          echo "FAIL: no finished Pages build for $GITHUB_SHA after 10 minutes"; exit 1
+      - run: scripts/check-live.sh 12 60

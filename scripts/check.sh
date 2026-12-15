@@ -28,7 +28,7 @@ for p in _site/x .jekyll-cache/x .jekyll-metadata .sass-cache/x .bundle/x vendor
 done
 
 # ...and must never ignore these.
-for p in CNAME index.md _config.yml .ruby-version CLAUDE.md .gitignore docs/agents/domain.md Gemfile Gemfile.lock \
+for p in CNAME index.md _config.yml .ruby-version CLAUDE.md .gitignore docs/agents/domain.md Gemfile \
          .env.example .vscode/extensions.json .claude/settings.json; do
   git check-ignore -q --no-index "$p" && { echo "FAIL: should be tracked: $p"; fail=1; }
 done

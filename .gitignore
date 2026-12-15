@@ -5,7 +5,8 @@ _site/
 .sass-cache/
 
 # Bundler: project-local gem installs and config
-# (Gemfile.lock stays tracked; it only pins versions if Pages builds via GitHub Actions)
+# (Gemfile.lock is not committed: the legacy Pages build ignores it; versions are
+#  pinned in .ruby-version and the Gemfile)
 .bundle/
 vendor/bundle/
 
