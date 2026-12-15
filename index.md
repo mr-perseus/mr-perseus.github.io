@@ -1,8 +1,7 @@
 ---
 layout: home
+title: Jan Frei
 ---
-
-# Jan Frei
 
 > 🚧 Diese Seite ist im Aufbau.
 
