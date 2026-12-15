@@ -1,0 +1,32 @@
+# Jekyll build output and caches (regenerated on every build)
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Bundler: project-local gem installs and config
+# (Gemfile.lock is committed on purpose for reproducible builds)
+.bundle/
+vendor/bundle/
+
+# Secrets (keep .env.example as documentation)
+.env
+.env.*
+!.env.example
+
+# Claude Code: personal, machine-local files
+# (CLAUDE.md, .claude/settings.json and docs/agents/ are shared and committed)
+.claude/settings.local.json
+CLAUDE.local.md
+.scratch/
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
