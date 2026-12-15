@@ -1,15 +1,19 @@
 # CLAUDE.md
 
+## Deployment
+
+GitHub Pages serves this repo. Before changing anything build-related, check the build mode with `gh api repos/{owner}/{repo}/pages`.
+
 ## Agent skills
 
 ### Issue tracker
 
-Issues are tracked in GitHub Issues on `mr-perseus/mr-perseus.github.io`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+GitHub Issues. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
-Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+Default vocabulary. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+Single-context. See `docs/agents/domain.md`.
