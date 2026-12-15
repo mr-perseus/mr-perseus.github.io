@@ -10,7 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: scripts/check.sh
   build:
-    runs-on: ubuntu-latest
+    # ubuntu-latest (26.04) has no prebuilt Ruby 3.3.4, the version Pages uses.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
