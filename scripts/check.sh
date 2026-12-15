@@ -4,13 +4,14 @@ set -uo pipefail
 fail=0
 
 # CNAME keeps the custom domain pointed at this site.
-if [[ "$(tr -d '[:space:]' < CNAME 2>/dev/null)" != "www.janfrei.ch" ]]; then
+domain=$(tr -d '[:space:]' < CNAME 2>/dev/null)
+if [[ "$domain" != "www.janfrei.ch" ]]; then
   echo "FAIL: CNAME must contain exactly www.janfrei.ch"; fail=1
 fi
 
 # _config.yml's url must point at the same domain as CNAME.
 url=$(sed -nE 's/^url:[[:space:]]*"?([^"[:space:]]*)"?[[:space:]]*$/\1/p' _config.yml 2>/dev/null)
-if [[ "$url" != "https://$(tr -d '[:space:]' < CNAME 2>/dev/null)" ]]; then
+if [[ "$url" != "https://$domain" ]]; then
   echo "FAIL: _config.yml url must be https://<domain in CNAME>"; fail=1
 fi
 

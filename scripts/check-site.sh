@@ -10,6 +10,7 @@ page=_site/index.html
 h1=$(grep -o '<h1[ >]' "$page" | wc -l | tr -d ' ')
 [[ $h1 -eq 1 ]] || { echo "FAIL: $page has $h1 <h1> elements, expected 1"; fail=1; }
 
+# The site is in Swiss Standard German (lang: de-CH in _config.yml).
 grep -q '<html lang="de-CH"' "$page" || { echo "FAIL: $page must declare lang=\"de-CH\""; fail=1; }
 
 # No page menu while the site has a single page (see _includes/header.html).
