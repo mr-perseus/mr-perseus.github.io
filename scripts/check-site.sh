@@ -12,5 +12,14 @@ h1=$(grep -o '<h1[ >]' "$page" | wc -l | tr -d ' ')
 
 grep -q '<html lang="de-CH"' "$page" || { echo "FAIL: $page must declare lang=\"de-CH\""; fail=1; }
 
+# No page menu while the site has a single page (see _includes/header.html).
+grep -q 'class="site-nav"' "$page" && { echo "FAIL: $page has a page menu (site-nav)"; fail=1; }
+
+# Only these files may be published. Anything else (CLAUDE.md, docs/, scripts/, a new
+# AGENTS.md, ...) would go public: add it to exclude: in _config.yml, or list it here.
+allowed='^(index\.html|feed\.xml|CNAME|assets/main\.css|assets/minima-social-icons\.svg)$'
+unexpected=$(cd _site && find . -type f | sed 's#^\./##' | grep -vE "$allowed" | sort)
+[[ -z $unexpected ]] || { echo "FAIL: unexpected files in _site/:"; sed 's/^/  /' <<<"$unexpected"; fail=1; }
+
 [[ $fail -eq 0 ]] && echo "OK: site checks passed"
 exit $fail

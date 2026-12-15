@@ -4,3 +4,13 @@ lang: de-CH
 url: "https://www.janfrei.ch"
 theme: minima
 github_username: mr-perseus
+
+# Keep repo tooling off the site. In Jekyll 3.10 (GitHub Pages) a custom
+# exclude replaces the defaults, so the default entries are repeated here.
+exclude:
+  - CLAUDE.md
+  - docs/
+  - scripts/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
