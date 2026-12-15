@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Weekly, to catch Pages version drift and runner retirement between PRs.
+  schedule:
+    - cron: '0 6 * * 1'
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -14,6 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - run: scripts/check-pages-versions.sh
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true

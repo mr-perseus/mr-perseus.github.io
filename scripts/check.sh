@@ -9,7 +9,8 @@ if [[ "$(tr -d '[:space:]' < CNAME 2>/dev/null)" != "www.janfrei.ch" ]]; then
 fi
 
 # _config.yml's url must point at the same domain as CNAME.
-if ! grep -qE "^url: *\"?https://$(tr -d '[:space:]' < CNAME 2>/dev/null)\"? *$" _config.yml 2>/dev/null; then
+url=$(sed -nE 's/^url:[[:space:]]*"?([^"[:space:]]*)"?[[:space:]]*$/\1/p' _config.yml 2>/dev/null)
+if [[ "$url" != "https://$(tr -d '[:space:]' < CNAME 2>/dev/null)" ]]; then
   echo "FAIL: _config.yml url must be https://<domain in CNAME>"; fail=1
 fi
 
