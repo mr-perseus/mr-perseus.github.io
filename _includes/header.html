@@ -1,0 +1,11 @@
+{%- comment -%}
+  Overrides minima 2.5.1's header without the page menu: with a single page
+  the menu would only link to the page itself. Restore the theme's
+  <nav class="site-nav"> block once there is a second page.
+{%- endcomment -%}
+<header class="site-header" role="banner">
+
+  <div class="wrapper">
+    <a class="site-title" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+  </div>
+</header>

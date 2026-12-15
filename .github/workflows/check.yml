@@ -3,9 +3,32 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Weekly, to catch Pages version drift and runner retirement between PRs.
+  schedule:
+    - cron: '0 6 * * 1'
+  # GitHub pauses schedules after 60 days without repo activity: re-enable in the
+  # Actions tab, or start a run by hand.
+  workflow_dispatch:
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: scripts/check.sh
+  build:
+    # ubuntu-latest (26.04) has no prebuilt Ruby 3.3.4, the version Pages uses.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - run: bundle exec jekyll build
+      - run: scripts/check-site.sh
+  # Separate from build, so a Pages version bump (or an unreachable
+  # pages.github.com) doesn't hide the site build result.
+  pages-versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/check-pages-versions.sh
