@@ -9,6 +9,7 @@ _site/
 #  pinned in .ruby-version and the Gemfile)
 .bundle/
 vendor/bundle/
+Gemfile.lock
 
 # Secrets (keep .env.example as documentation)
 .env
