@@ -10,6 +10,8 @@ on:
   # Actions tab, or start a run by hand.
   workflow_dispatch:
 jobs:
+  # The "Protect main" ruleset requires the jobs named check and build. Update it when
+  # renaming either, or every pull request waits for a check that never reports.
   check:
     runs-on: ubuntu-latest
     steps:
@@ -23,8 +25,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-      - run: bundle exec jekyll build
-      - run: scripts/check-site.sh
+      - run: scripts/verify.sh
   # Separate from build, so a Pages version bump (or an unreachable
   # pages.github.com) doesn't hide the site build result.
   pages-versions:
