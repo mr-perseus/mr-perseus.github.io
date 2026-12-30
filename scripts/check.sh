@@ -16,7 +16,7 @@ if [[ "$url" != "https://$domain" ]]; then
 fi
 
 # The site's core files must exist (the ignore checks below pass for missing paths).
-for p in CNAME _config.yml index.md Gemfile .ruby-version; do
+for p in CNAME _config.yml index.md en/index.md Gemfile .ruby-version; do
   [[ -f $p ]] || { echo "FAIL: missing file: $p"; fail=1; }
 done
 

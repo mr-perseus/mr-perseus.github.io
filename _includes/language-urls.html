@@ -1,0 +1,12 @@
+{%- comment -%}
+  Sets de_url and en_url, the addresses of this page's two language versions.
+  Both use the same path, with /en in front for English.
+{%- endcomment -%}
+{%- assign url_start = page.url | slice: 0, 4 -%}
+{%- if url_start == "/en/" -%}
+  {%- assign de_url = page.url | remove_first: "/en" -%}
+  {%- assign en_url = page.url -%}
+{%- else -%}
+  {%- assign de_url = page.url -%}
+  {%- assign en_url = page.url | prepend: "/en" -%}
+{%- endif -%}
