@@ -20,7 +20,7 @@ other_version() {
 
 # check_page <address> <html>: checks one language version. Prints a FAIL line per problem, returns 1 if any.
 check_page() {
-  local path=$1 html=$2 fail=0 lang=de-CH de_path=$1 other alt h1
+  local path=$1 html=$2 fail=0 lang=de-CH de_path=$1 other alt h1 menu url
   other=$(other_version "$path")
   [[ $path == /en/* ]] && { lang=en; de_path=$other; }
 
@@ -48,6 +48,17 @@ check_page() {
   # No page menu while the home page is the only page (see _includes/header.html).
   if [[ $(list_language_versions | grep -vcE '^/(en/)?$') -eq 0 ]] && grep -q 'class="site-nav"' <<<"$html"; then
     echo "FAIL: $path has a page menu (site-nav)"; fail=1
+  fi
+
+  # A page menu lists only this language; the language switch leads to the other one.
+  if [[ $html == *'class="site-nav"'* ]]; then
+    menu=${html#*'class="site-nav"'}
+    menu=${menu%%</nav>*}
+    while read -r url; do
+      [[ $url == /en/* ]] && alt=en || alt=de-CH
+      [[ $alt == "$lang" || $menu != *"href=\"$url\""* ]] ||
+        { echo "FAIL: $path: page menu links to the other language ($url)"; fail=1; }
+    done < <(list_language_versions)
   fi
   return $fail
 }
