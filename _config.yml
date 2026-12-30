@@ -5,10 +5,22 @@ url: "https://www.janfrei.ch"
 theme: minima
 github_username: mr-perseus
 
+# English language versions live under en/, at the same path as the German page.
+# site_description is for the footer and home page title, description for search
+# engines (a page can override it).
+defaults:
+  - scope:
+      path: en
+    values:
+      lang: en
+      site_description: Personal website of Jan Frei.
+      description: Personal website of Jan Frei.
+
 # Keep repo tooling off the site. In Jekyll 3.10 (GitHub Pages) a custom
 # exclude replaces the defaults, so the default entries are repeated here.
 exclude:
   - CLAUDE.md
+  - GLOSSARY.md
   - docs/
   - scripts/
   - Gemfile

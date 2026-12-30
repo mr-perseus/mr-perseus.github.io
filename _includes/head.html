@@ -1,0 +1,21 @@
+{%- comment -%}
+  Overrides minima 2.5.1's head: adds the hreflang links and builds the <title>
+  here, because jekyll-seo-tag always puts the German site description in it.
+{%- endcomment -%}
+{%- include language-urls.html -%}
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page.title and page.title != site.title %}
+  <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+  {%- else %}
+  <title>{{ site.title | escape }} | {{ page.site_description | default: site.description | escape }}</title>
+  {%- endif %}
+  {% seo title=false %}
+  <link rel="alternate" hreflang="de-CH" href="{{ de_url | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ de_url | absolute_url }}">
+  <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
+  {% feed_meta %}
+</head>

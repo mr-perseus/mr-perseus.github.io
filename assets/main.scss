@@ -1,0 +1,23 @@
+---
+# Replaces minima's stylesheet: the theme's styles plus the language switch.
+---
+
+@import "minima";
+
+.language-switch {
+  float: right;
+  line-height: $base-line-height * $base-font-size * 2.25;
+
+  .current {
+    font-weight: bold;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

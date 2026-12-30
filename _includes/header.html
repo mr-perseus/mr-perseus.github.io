@@ -1,11 +1,14 @@
 {%- comment -%}
-  Overrides minima 2.5.1's header without the page menu: with a single page
-  the menu would only link to the page itself. Restore the theme's
-  <nav class="site-nav"> block once there is a second page.
+  Overrides minima 2.5.1's header: adds the language switch and leaves out the
+  page menu, which would only link to the page itself. Restore the theme's
+  <nav class="site-nav"> block once there is a second page (not counting the
+  other language version).
 {%- endcomment -%}
+{%- if page.lang == "en" -%}{%- assign home_url = "/en/" -%}{%- else -%}{%- assign home_url = "/" -%}{%- endif -%}
 <header class="site-header" role="banner">
 
   <div class="wrapper">
-    <a class="site-title" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+    <a class="site-title" rel="author" href="{{ home_url | relative_url }}">{{ site.title | escape }}</a>
+    {% include language-switch.html %}
   </div>
 </header>

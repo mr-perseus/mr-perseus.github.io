@@ -1,0 +1,14 @@
+{%- include language-urls.html -%}
+{%- if page.lang == "en" -%}
+<nav class="language-switch" aria-label="Language">
+  <a href="{{ de_url | relative_url }}" lang="de-CH" hreflang="de-CH"><span aria-hidden="true">DE</span><span class="visually-hidden">Deutsch</span></a>
+  <span aria-hidden="true">|</span>
+  <span class="current" aria-current="true"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></span>
+</nav>
+{%- else -%}
+<nav class="language-switch" aria-label="Sprache">
+  <span class="current" aria-current="true"><span aria-hidden="true">DE</span><span class="visually-hidden">Deutsch</span></span>
+  <span aria-hidden="true">|</span>
+  <a href="{{ en_url | relative_url }}" lang="en" hreflang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">English</span></a>
+</nav>
+{%- endif -%}
