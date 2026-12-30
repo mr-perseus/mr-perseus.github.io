@@ -3,7 +3,7 @@ description: Persönliche Website von Jan Frei.
 lang: de-CH
 url: "https://www.janfrei.ch"
 theme: minima
-# cv.md is served at /cv/, not /cv.html.
+# Pages get addresses without .html: a cv.md would be served at /cv/.
 permalink: pretty
 github_username: mr-perseus
 

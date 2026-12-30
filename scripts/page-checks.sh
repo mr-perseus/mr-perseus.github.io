@@ -2,9 +2,9 @@
 # from the repo root.
 site_url="https://$(tr -d '[:space:]' < CNAME)"
 
-# Prints the address of every page: a Markdown file with front matter at the root or
-# in en/. Files without front matter (CLAUDE.md, ...) are repo tooling, not pages.
-list_pages() {
+# Prints the address of every language version: a Markdown file with front matter at
+# the root (German) or in en/ (English). Files without front matter (CLAUDE.md, ...) are repo tooling, not pages.
+list_language_versions() {
   local f p
   for f in *.md en/*.md; do
     [[ -f $f && $(head -n 1 "$f" | tr -d '\r') == --- ]] || continue
@@ -18,7 +18,7 @@ other_version() {
   if [[ $1 == /en/* ]]; then echo "${1#/en}"; else echo "/en$1"; fi
 }
 
-# check_page <address> <html>: prints a FAIL line per problem, returns 1 if any.
+# check_page <address> <html>: checks one language version. Prints a FAIL line per problem, returns 1 if any.
 check_page() {
   local path=$1 html=$2 fail=0 lang=de-CH de_path=$1 other alt h1
   other=$(other_version "$path")
@@ -46,7 +46,7 @@ check_page() {
   [[ $h1 -eq 1 ]] || { echo "FAIL: $path has $h1 <h1> elements, expected 1"; fail=1; }
 
   # No page menu while the home page is the only page (see _includes/header.html).
-  if [[ $(list_pages | grep -vcE '^/(en/)?$') -eq 0 ]] && grep -q 'class="site-nav"' <<<"$html"; then
+  if [[ $(list_language_versions | grep -vcE '^/(en/)?$') -eq 0 ]] && grep -q 'class="site-nav"' <<<"$html"; then
     echo "FAIL: $path has a page menu (site-nav)"; fail=1
   fi
   return $fail

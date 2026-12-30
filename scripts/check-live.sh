@@ -12,7 +12,7 @@ check_once() {
   while read -r path; do
     page=$(curl -fsSL "$base$path?nocache=$(date +%s)") || { echo "FAIL: could not fetch $base$path"; fail=1; continue; }
     check_page "$path" "$page" || fail=1
-  done < <(list_pages)
+  done < <(list_language_versions)
 
   # Repo tooling excluded in _config.yml must not be served.
   for p in CLAUDE/ GLOSSARY/ docs/agents/domain/ scripts/check.sh; do
