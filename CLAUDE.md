@@ -4,6 +4,8 @@
 
 GitHub Pages serves this repo. Before changing anything build-related, check the build mode with `gh api repos/{owner}/{repo}/pages`.
 
+Before pushing, run `scripts/verify.sh`.
+
 ## Agent skills
 
 ### Issue tracker

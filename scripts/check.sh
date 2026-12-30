@@ -21,7 +21,7 @@ for p in CNAME _config.yml index.md en/index.md Gemfile .ruby-version; do
 done
 
 # .gitignore must ignore these...
-for p in _site/x .jekyll-cache/x .jekyll-metadata .sass-cache/x .bundle/x vendor/bundle/x \
+for p in _site/x .jekyll-cache/x .jekyll-metadata .sass-cache/x .bundle/x vendor/bundle/x Gemfile.lock \
          .env .env.local .claude/settings.local.json CLAUDE.local.md .scratch/x \
          .DS_Store Thumbs.db desktop.ini .idea/x .vscode/settings.json x.swp; do
   git check-ignore -q --no-index "$p" || { echo "FAIL: should be ignored: $p"; fail=1; }
